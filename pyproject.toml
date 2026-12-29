@@ -1,0 +1,34 @@
+[project]
+name = "cstr-multiplicity-bifurcation"
+version = "1.0.0"
+description = "Non-isothermal exothermic CSTR multiple steady-state solver, Van Heerden heat-generation vs heat-removal curve, Jacobian eigenvalue stability, and Hopf/limit-cycle bifurcation screening."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Anbuselvan", email = "25ch004-Anbu@users.noreply.github.com" }]
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+cstr-multiplicity-bifurcation = "cstr_bifurc.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cstr_bifurc"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
